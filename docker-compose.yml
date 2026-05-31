@@ -15,23 +15,30 @@ services:
     container_name: zeroclaw
     restart: unless-stopped
     
+    # environment:
+    #   # Required: Your LLM provider API key
+    #   - API_KEY=${API_KEY:-}
+    #   # Or use the prefixed version:
+    #   # - ZEROCLAW_API_KEY=${ZEROCLAW_API_KEY:-}
+      
+    #   # Optional: LLM provider (default: openrouter)
+    #   # Options: openrouter, openai, anthropic, ollama
+    #   - PROVIDER=${PROVIDER:-openrouter}
+      
+    #   # Allow public bind inside Docker (required for container networking)
+    #   - ZEROCLAW_ALLOW_PUBLIC_BIND=true
+    #   # Default gateway port inside container
+    #   - ZEROCLAW_GATEWAY_PORT=${ZEROCLAW_GATEWAY_PORT:-42617}
+      
+    #   # Optional: Model override
+    #   # - ZEROCLAW_MODEL=anthropic/claude-sonnet-4-20250514
     environment:
-      # Required: Your LLM provider API key
       - API_KEY=${API_KEY:-}
-      # Or use the prefixed version:
-      # - ZEROCLAW_API_KEY=${ZEROCLAW_API_KEY:-}
-      
-      # Optional: LLM provider (default: openrouter)
-      # Options: openrouter, openai, anthropic, ollama
-      - PROVIDER=${PROVIDER:-openrouter}
-      
-      # Allow public bind inside Docker (required for container networking)
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - "PROVIDER=${PROVIDER:-openrouter}"
+      - ZEROCLAW_MODEL=${ZEROCLAW_MODEL:-}
       - ZEROCLAW_ALLOW_PUBLIC_BIND=true
-      # Default gateway port inside container
       - ZEROCLAW_GATEWAY_PORT=${ZEROCLAW_GATEWAY_PORT:-42617}
-      
-      # Optional: Model override
-      # - ZEROCLAW_MODEL=anthropic/claude-sonnet-4-20250514
       
     volumes:
       # Persist workspace and config (must match WORKDIR/HOME in Dockerfile)

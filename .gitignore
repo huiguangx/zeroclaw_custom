@@ -34,5 +34,8 @@ venv/
 credentials.json
 .worktrees/
 
+# Local one-off setup scripts (not part of the project)
+setup-qq.ps1
+
 # Nix
 result
